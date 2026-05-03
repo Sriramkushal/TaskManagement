@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management App</title>
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="styling.css">
+    <script src="javascript.js" defer></script>
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar">
+
+            <h2>My Tasks</h2>
+
+            <ul class="progress">
+                <li>Inbox</li>
+                <li>Completed</li>
+                <li>Upcoming</li>
+            </ul>
+
+            <!-- ===== PROJECT HEADER ===== -->
+            <div class="addition-task" id="addition-task">
+                <div class="project-heading">
+                    <h3>Projects</h3>
+                    <div class="btns">
+                        <button class="add-btn" onclick="createProject()">+</button>
+                        <button class="project-search" onclick="searchProject()">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== PROJECT LIST (DYNAMICALLY RENDERED) ===== -->
+            <div class="project-list-wrapper">
+                <ul id="project-list">
+                    <!-- Projects will be rendered here dynamically -->
+                </ul>
+            </div>
+
+        </aside>
+
+        <!-- ================= MAIN SECTION ================= -->
+        <main class="main">
+
+            <section id="project-details" class="details-panel empty">
+
+                <h2 id="project-title">Select a project</h2>
+
+                <textarea id="project-notes"
+                    placeholder="Write notes for this project..."
+                    disabled>
+                </textarea>
+
+                <!-- ===== TASK SECTION ===== -->
+                <div class="tasks-section">
+                    <h3>Tasks</h3>
+
+                    <div class="task-input">
+                        <input type="text" id="new-task" placeholder="Add a task..." />
+                        <button onclick="addTask()">+</button>
+                    </div>
+
+                    <ul id="task-list"></ul>
+                </div>
+
+            </section>
+
+            <!-- ===== DATE & TIME ===== -->
+            <section class="details">
+                <span id="date">date</span>
+                <span id="time">Time</span>
+            </section>
+
+        </main>
+
+    </div>
+</body>
+
+</html>

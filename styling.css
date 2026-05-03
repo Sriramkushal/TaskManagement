@@ -1,0 +1,331 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ================= APP LAYOUT ================= */
+.app {
+    display: flex;
+    width: 100%;
+    max-width: 1000px;
+    height: 90vh;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: #f9fafb;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    background: #2979ff;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 18px;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.sidebar ul li {
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sidebar ul li:hover {
+    background: #eaeaea;
+}
+
+/* ================= PROJECT HEADER ================= */
+.project-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.project-heading h3 {
+    padding: 10px;
+}
+
+.btns {
+    display: flex;
+    gap: 6px;
+}
+
+.add-btn,
+.project-search {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.add-btn {
+    background: #2979ff;
+    color: white;
+}
+
+.project-search {
+    background: #eaeaea;
+}
+
+/* ================= PROJECT LIST ================= */
+.project-list-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: visible;
+    position: relative;
+}
+
+#project-list {
+    list-style: none;
+}
+
+.project-list {
+    position: relative;
+    border-radius: 6px;
+}
+
+.project-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.project-list.active .project-row,
+.project-row:hover {
+    background: #eef2ff;
+}
+
+.project-name {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* MENU BUTTON */
+.menu-btn {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+    visibility: hidden;
+}
+
+.project-list.active .menu-btn {
+    visibility: visible;
+}
+
+/* ================= TASK MENU ================= */
+.task-menu {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    min-width: 120px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+}
+
+.task-menu span {
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.task-menu span:hover {
+    background: #f0f4ff;
+}
+
+.task-menu.show {
+    display: flex;
+}
+
+/* ================= MAIN AREA ================= */
+.main {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= PROJECT DETAILS ================= */
+.details-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.details-panel.empty {
+    opacity: 0.6;
+}
+
+#project-title {
+    margin-bottom: 12px;
+}
+
+#project-notes {
+    flex: 1;
+    resize: none;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* ================= DYNAMIC INPUT (NEW) ================= */
+.dynamic-input {
+    margin-top: 10px;
+    width: 100%;
+    padding: 8px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    height: 40px;
+    font-size: 14px;
+}
+
+/* ================= EDIT INPUT ================= */
+.project-edit-input {
+    width: 100%;
+    padding: 6px 12px;
+    border: 1px solid #2979ff;
+    border-radius: 6px;
+    height: 34px;
+    font-size: 14px;
+}
+
+/* ================= TASK SECTION ================= */
+.tasks-section {
+    padding-top: 20px;
+}
+
+.task-input {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+#new-task {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.task-input button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background: #2979ff;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.task-input button:hover {
+    background: #1c5ed6;
+}
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;  /* This handles spacing automatically */
+}
+
+/* ================= TASK LIST ================= */
+#task-list {
+    list-style: none;
+    overflow-y: auto;
+}
+
+#task-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+.done {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+.delete-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: rgb(153, 89, 89);
+    font-size: 16px;
+}
+
+
+/* ================= DATE & TIME ================= */
+.details {
+    text-align: right;
+    font-size: 14px;
+    margin-top: 10px;
+    color: #555;
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+    body {
+        align-items: flex-start;
+    }
+
+    .app {
+        flex-direction: column;
+        height: 100vh;
+        border-radius: 0;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-height: 45vh;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .menu-btn {
+        visibility: visible;
+    }
+
+    .main {
+        padding: 16px;
+    }
+}
