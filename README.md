@@ -34,11 +34,11 @@ A simple, lightweight task management web app built with vanilla HTML, CSS, and 
 
 1. Clone the repository
    ```bash
-   git clone https://github.com/your-username/your-repo-name.git
+   git clone https://github.com/Sriramkushal/TaskManagement.git
    ```
 2. Open the project folder
    ```bash
-   cd your-repo-name
+   cd TaskManagement
    ```
 3. Open `index.html` in your browser — that's it, no install needed.
 
